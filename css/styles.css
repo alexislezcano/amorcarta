@@ -1,0 +1,161 @@
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Helvetica', sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Photo Sections */
+.photo-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+  pointer-events: none;
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 1;
+  color: white;
+  opacity: 0;
+  transform: translateY(20px);
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  font-weight: bold;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .title {
+    font-size: 2.5rem;
+  }
+  .subtitle {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+  .subtitle {
+    font-size: 1rem;
+  }
+  .content {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.8rem;
+  }
+  .subtitle {
+    font-size: 0.9rem;
+  }
+  .content {
+    padding: 10px;
+  }
+}
+
+/* ============================
+   ESTILO EXCLUSIVO PARA LA CARTA
+   ============================ */
+
+.photo-section.carta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  height: auto !important; /* Para que la carta pueda crecer en altura */
+  min-height: 100vh; 
+  background-size: cover;
+  background-position: center;
+}
+
+/* Oscurecer un poquito para que el texto se lea bien */
+.photo-section.carta .overlay {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* Contenedor del texto de la carta */
+.photo-section.carta .content {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 30px 25px;
+  max-width: 650px;
+  text-align: left;
+  line-height: 1.7;
+  color: #fff;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.4);
+}
+
+/* Título de la carta */
+.photo-section.carta .title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Párrafo largo de la carta */
+.photo-section.carta .subtitle {
+  font-size: 1.1rem;
+  white-space: pre-line; /* respeta los saltos de línea */
+}
+
+/* ----------------------------
+   RESPONSIVE ESPECIAL PARA MOBILE
+   ---------------------------- */
+@media (max-width: 600px) {
+  .photo-section.carta .content {
+    padding: 20px 18px;
+  }
+
+  .photo-section.carta .title {
+    font-size: 1.6rem;
+  }
+
+  .photo-section.carta .subtitle {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+}
